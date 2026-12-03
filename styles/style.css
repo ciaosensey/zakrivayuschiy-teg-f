@@ -137,9 +137,7 @@
   border-color: #000;
 }
 
-.card__like-button,
-.save-button,
-.save-dialog__close {
+.button {
   position: relative;
   border: 2px solid #000;
   padding: 0 12px;
@@ -153,9 +151,7 @@
   isolation: isolate;
 }
 
-.card__like-button::before,
-.save-button::before,
-.save-dialog__close::before {
+.button::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -165,9 +161,7 @@
   transform-origin: left;
 }
 
-.card__like-button:hover::before,
-.save-button:hover::before,
-.save-dialog__close:hover::before {
+.button:hover::before {
   transform: scaleX(1);
 }
 
@@ -267,9 +261,7 @@
   }
 }
 
-.card__like-button:focus,
-.save-button:focus,
-.save-dialog__close:focus {
+.button:focus {
   box-shadow: 2px 2px 0 #000;
   outline: none;
 }
@@ -279,37 +271,36 @@
 }
 
 .like-icon .core {
+  fill: transparent;
   transition: fill 0.3s linear;
   transition-delay: 0.03s;
 }
 
 .like-icon .main-body {
+  fill: transparent;
   transition: fill 0.3s linear;
 }
 
 .like-icon:hover .core {
   fill: var(--contour-color);
-  transition-delay: 0s;
+  transition: fill 0.3s linear 0s;
 }
 
 .like-icon:hover .main-body {
   fill: var(--contour-color);
-  transition-delay: 0.05s;
+  transition: fill 0.3s linear 0.05s;
 }
 
 .like-icon:active .core,
-.like-icon:active .main-body {
-  fill: var(--animation-fill-color);
-}
-
 .like-icon.is-liked .core {
   fill: var(--animation-fill-color);
-  transition-delay: 0s;
+  transition: fill 0.3s linear 0s;
 }
 
+.like-icon:active .main-body,
 .like-icon.is-liked .main-body {
   fill: var(--animation-fill-color);
-  transition-delay: 0.05s;
+  transition: fill 0.3s linear 0.05s;
 }
 
 .like-icon .contour {
@@ -318,6 +309,5 @@
 
 .like-icon.is-liked .contour {
   fill: var(--animation-fill-color);
-  transition-delay: 0.06s;
-  transition-duration: 0.3s;
+  transition: fill 0.3s linear 0.06s;
 }
